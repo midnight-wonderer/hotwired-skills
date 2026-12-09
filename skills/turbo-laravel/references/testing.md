@@ -9,7 +9,6 @@ class PostTest extends TestCase
     use InteractsWithTurbo;
 }
 ```
-`config/turbo-laravel.php` automatically sets `'queue' => false` when `APP_ENV === 'testing'` so broadcasts run synchronously during tests.
 
 ## 1. Simulating Turbo, Frame & Native Requests
 
@@ -59,20 +58,4 @@ $this->turbo()->post(route('posts.store'), ['title' => 'Test'])
 $response->assertRedirectRecede(['status' => __('Comment created.')]);
 $response->assertRedirectResume(['status' => __('Settings updated.')]);
 $response->assertRedirectRefresh(['status' => __('Post created.')]);
-```
-
-## 4. Faking & Asserting Broadcasts
-
-```php
-use HotwiredLaravel\TurboLaravel\Facades\TurboStream;
-
-TurboStream::fake();
-
-$post = Post::create(['title' => 'Test']);
-
-TurboStream::assertBroadcasted(fn ($broadcast) =>
-    $broadcast->target === 'posts' && $broadcast->action === 'append'
-);
-TurboStream::assertBroadcastedTimes(fn ($broadcast) => $broadcast->action === 'append', times: 1);
-TurboStream::assertNothingWasBroadcasted();
 ```

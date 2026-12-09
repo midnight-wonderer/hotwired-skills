@@ -85,7 +85,7 @@ return response()->turboStreamView('posts.turbo.created', ['post' => $post]);
 
 ## 6. Partial Path Conventions
 
-By default, `turbo_stream($model)` and `Broadcasts` look up `{plural}._{singular}` (e.g., `comments._comment`) and pass `['comment' => $comment]`. Customize in `AppServiceProvider::boot()`:
+By default, `turbo_stream($model)` looks up `{plural}._{singular}` (e.g., `comments._comment`) and passes `['comment' => $comment]`. Customize in `AppServiceProvider::boot()`:
 ```php
 use HotwiredLaravel\TurboLaravel\Facades\Turbo;
 
